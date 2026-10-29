@@ -5,9 +5,17 @@ Keep this concise and specific to your implementation.
 ## 1. Initial analysis
 
 - How are locations and connections represented in the baseline?
+Locations are classes that have an Id, Name, Position and a Type
+Positions are variables with an x and y.
+Connection are classes that have the Id you start from, the id it goes to and the cost.
+
 - Which operations appear frequent?
+Searching for locations by Id and finding outgoing connections.
 - Which operation(s) do you predict may scale poorly?
+Finding connections is done by linearly searching through every connection which could get expensive with bigger worlds with many connections
+Finding by id also uses linear search which could also scale poorly, it will probably be faster than finding connections as there will be more connections than locations
 - What will you investigate first?
+Probably the finding by Id as it should be easiest to simplify
 
 ## 2. Data representation
 

@@ -21,7 +21,9 @@ Probably the finding by Id as it should be easiest to simplify
 
 Describe important changes/retained choices, operations affected, and time/memory trade-offs.
 
-i have added a locations library to the world data. This means i can use a dictionary lookup instead of a linear search when searching for locations by id, however to make the dictionary i had to linearlly loop through the locations in the world data constructor. It is still faster as the world data constructor only runs once while searching for locations by id happens a lot. The elapsed time from running the baseline has gone down to around 390ms
+i have added a locations dictionary to the world data. This means i can use a dictionary lookup instead of a linear search when searching for locations by id, however to make the dictionary i had to linearlly loop through the locations in the world data constructor. It is still faster as the world data constructor only runs once while searching for locations by id happens a lot. The elapsed time from running the baseline has gone down to around 390m.
+
+I have also added a dictionary for finding connections the dictionary id is the id for the fromId and it contains a list of every connection from that id. This means finding outgoing connections is as simple as taking the count of the list. This does also mean it takes longer to generate the world as it has to add the connections to the dictionary. But it is a worthwhile tradeoff as we only generate the world once and run the queries many times. The current baseline time is now around 2ms including generating the world
 
 ## 3. Algorithms and adaptation
 

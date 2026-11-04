@@ -7,6 +7,9 @@ namespace FrontierDispatch.Core
     /// </summary>
     public sealed class Location
     {
+    
+
+        
         public Location(int id, string name, WorldPosition position, string type)
         {
             if (id < 0) throw new ArgumentOutOfRangeException(nameof(id));
@@ -17,6 +20,7 @@ namespace FrontierDispatch.Core
             Name = name;
             Position = position;
             Type = type;
+
         }
 
         public int Id { get; }

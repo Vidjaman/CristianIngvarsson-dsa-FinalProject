@@ -21,6 +21,8 @@ Probably the finding by Id as it should be easiest to simplify
 
 Describe important changes/retained choices, operations affected, and time/memory trade-offs.
 
+i have added a locations library to the world data. This means i can use a dictionary lookup instead of a linear search when searching for locations by id, however to make the dictionary i had to linearlly loop through the locations in the world data constructor. It is still faster as the world data constructor only runs once while searching for locations by id happens a lot. The elapsed time from running the baseline has gone down to around 390ms
+
 ## 3. Algorithms and adaptation
 
 Explain your route finder at a useful high level and how the travel-budget query adapts the same ideas.

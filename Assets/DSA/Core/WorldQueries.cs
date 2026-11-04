@@ -26,29 +26,20 @@ namespace FrontierDispatch.Core
 
         public Location? FindLocationById(int id)
         {
-            for (int i = 0; i < _world.Locations.Count; ++i)
+            Location location;
+            if (_world.LocationDictionary.TryGetValue(id, out location))
             {
-                Location location = _world.Locations[i];
-                if (location.Id == id)
-                {
-                    return location;
-                }
+                return location;
             }
-
-            return null;
+            else return null;
+           
         }
 
         public IReadOnlyList<Connection> FindOutgoingConnections(int fromLocationId)
         {
             var result = new List<Connection>();
-            for (int i = 0; i < _world.Connections.Count; ++i)
-            {
-                Connection connection = _world.Connections[i];
-                if (connection.FromLocationId == fromLocationId)
-                {
-                    result.Add(connection);
-                }
-            }
+            result = _world.ConnectionDictionary[fromLocationId];
+           
 
             return result;
         }

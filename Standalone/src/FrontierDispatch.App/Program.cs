@@ -14,7 +14,7 @@ WorldData world = SampleWorldFactory.CreateSmall();
 var queries = new WorldQueries(world);
 
 Console.WriteLine("Frontier Dispatch - assignment starter");
-Console.WriteLine($"Small demo locations: {world.Locations.Count}");
+Console.WriteLine($"Small demo locations: {world.LocationDictionary.Count}");
 Console.WriteLine($"Find 734: {queries.FindLocationById(734)?.Name ?? "missing"}");
 Console.WriteLine();
 Console.WriteLine("Run with --baseline to record the supplied baseline workload.");
@@ -23,8 +23,7 @@ static void RunBaseline()
 {
     // Build the dataset before timing the repeated runtime queries.
     // This baseline therefore measures query work, not world construction.
-    WorldData world = WorldDatasetFactory.CreateMedium();
-    var queries = new WorldQueries(world);
+  
 
     // The checksum provides a stable sanity check that the workload still
     // produces equivalent results after implementation changes.
@@ -34,8 +33,12 @@ static void RunBaseline()
 
     var sw = Stopwatch.StartNew();
 
+    WorldData world = WorldDatasetFactory.CreateMedium();
+    var queries = new WorldQueries(world);
     for (int i = 0; i < iterations; ++i)
     {
+       
+        
         // Deterministically visit many different location IDs rather than
         // repeatedly querying the same location.
         int id = (i * 997) % world.Locations.Count;

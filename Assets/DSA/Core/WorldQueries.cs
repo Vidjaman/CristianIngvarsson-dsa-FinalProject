@@ -37,10 +37,7 @@ namespace FrontierDispatch.Core
 
         public IReadOnlyList<Connection> FindOutgoingConnections(int fromLocationId)
         {
-            var result = new List<Connection>();
-            result = _world.ConnectionDictionary[fromLocationId];
-           
-
+            var result = _world.ConnectionDictionary[fromLocationId];
             return result;
         }
     }

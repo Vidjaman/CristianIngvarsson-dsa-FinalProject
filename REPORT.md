@@ -33,8 +33,8 @@ Explain your route finder at a useful high level and how the travel-budget query
 
 | Operation | Your representation/algorithm | Complexity | Short explanation |
 | --- | --- | --- | --- |
-| Find location by ID | | | |
-| Get outgoing connections | | | |
+| Find location by ID | Dictionary Lookup | O(1) |  |
+| Get outgoing connections | Dictionary Lookup | O(1) | I added a dictionary that contains the Id of a location and a list of every connection that goes from that location so when you look for every connection from an id you can just look at the dictionary entry |
 | Priority queue enqueue | | | |
 | Priority queue dequeue-min | | | |
 | Route finding | | | |

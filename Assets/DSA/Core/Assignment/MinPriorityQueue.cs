@@ -31,7 +31,10 @@ namespace FrontierDispatch.Core
         public void Enqueue(T item, int priority)
         {
             // TODO: insert the new entry and restore the min-heap invariant.
-            throw new NotImplementedException();
+            _heap.Add(new Entry(item, priority));
+            SiftUp(Count - 1);
+
+            //throw new NotImplementedException();
         }
 
         /// <summary>
@@ -43,7 +46,44 @@ namespace FrontierDispatch.Core
         public T Peek()
         {
             // TODO: return the current minimum without changing the queue.
-            throw new NotImplementedException();
+            if (Count == 0)
+            {
+                throw new InvalidOperationException();
+            }
+            return _heap[0].Item;
+            //throw new NotImplementedException();
+        }
+        private void SiftUp(int index)
+        {
+            int parentIndex = ParentIndex(index);
+            if (_heap[parentIndex].Priority > _heap[index].Priority)
+            {
+                Switch(parentIndex,index);
+                SiftUp(parentIndex);
+            }
+            
+        }
+        private bool ContainsIndex(int index)
+        {
+            return index <= _heap.Count - 1;
+        }
+        private void Switch(int a, int b)
+        {
+            Entry temp = _heap[a];
+            _heap[a] = _heap[b];
+            _heap[b] = temp;
+        }
+        private static int ParentIndex(int index)
+        {
+            return (index -1 ) / 2;
+        }
+        private static int LeftChildIndex(int index)
+        {
+            return (2 * index) + 1;
+        }
+        private static int RightChildIndex(int index)
+        {
+            return (2 * index) + 2;
         }
 
         /// <summary>
@@ -52,10 +92,46 @@ namespace FrontierDispatch.Core
         /// <exception cref="InvalidOperationException">
         /// Thrown when the queue is empty.
         /// </exception>
+        /// 
+
         public T Dequeue()
         {
+            if (Count == 0)
+            {
+                throw new InvalidOperationException();
+            }
             // TODO: remove the minimum item and restore the min-heap invariant.
-            throw new NotImplementedException();
+            T oldRoot = _heap[0].Item;
+
+            _heap[0]= _heap[Count-1];
+
+            _heap.RemoveAt(Count - 1);
+
+            SiftDown(0);
+
+            return oldRoot;
+            //throw new NotImplementedException();
+        }
+        private void SiftDown(int index)
+        {
+            int lowerIndex = LeftChildIndex(index);
+            if (!ContainsIndex(lowerIndex))
+                return;
+            int rightChildIndex = RightChildIndex(index);
+
+
+            Entry lowerChild = _heap[lowerIndex];
+
+            if (ContainsIndex(rightChildIndex) && _heap[rightChildIndex].Priority < lowerChild.Priority)
+            {
+                lowerChild = _heap[rightChildIndex];
+                lowerIndex = rightChildIndex;
+            }
+            if (_heap[index].Priority > lowerChild.Priority)
+            {
+                Switch(index, lowerIndex);
+                SiftDown(lowerIndex);
+            }
         }
 
         /// <summary>

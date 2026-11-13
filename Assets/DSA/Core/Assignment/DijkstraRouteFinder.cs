@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Net.Http.Headers;
 
 namespace FrontierDispatch.Core
 {
@@ -35,7 +38,50 @@ namespace FrontierDispatch.Core
         {
             // TODO: implement Dijkstra using your prepared world representation
             // and MinPriorityQueue<T>.
-            throw new NotImplementedException();
+
+            MinPriorityQueue<int> frontier = new MinPriorityQueue<int>();
+            Dictionary<int, int> cameFrom=new Dictionary<int, int>();
+            Dictionary<int, int> bestCost = new Dictionary<int, int>();
+            WorldQueries queries = new WorldQueries(_world);
+            int expandedLocations = 0;
+
+            if (startLocationId == goalLocationId)
+                return new RouteResult(true, new List<int>() { startLocationId},0,0);
+
+            frontier.Enqueue(startLocationId, 0);
+            bestCost[startLocationId] = 0;
+            while (frontier.Count > 0)
+            {
+                int current = frontier.Dequeue();
+                expandedLocations++;
+                
+                if(current == goalLocationId)
+                {
+                    List<int> result = new List<int>();
+                    result.Add(goalLocationId);
+                    int currentEnd=goalLocationId;
+                    while (currentEnd != startLocationId)
+                    {
+                        
+                        currentEnd = cameFrom[currentEnd];
+                        result.Add(currentEnd);
+
+                    }
+                    result.Reverse();
+                    return new RouteResult(true, result, bestCost[goalLocationId], expandedLocations);
+                }
+                foreach(Connection connection in queries.FindOutgoingConnections(current))
+                {
+                    int candidate = bestCost[current] + connection.TravelCost;
+                    if (!bestCost.ContainsKey(connection.ToLocationId)||candidate < bestCost[connection.ToLocationId])
+                    {
+                        cameFrom[connection.ToLocationId] = current;
+                        bestCost[connection.ToLocationId] = candidate;
+                        frontier.Enqueue(connection.ToLocationId, candidate);
+                    }
+                }
+            }
+            return new RouteResult(false, new List<int>(), 0, 0);
         }
     }
 }

@@ -1,5 +1,7 @@
 using System;
 using System.Diagnostics;
+using System.Reflection.Metadata;
+using System.Runtime.CompilerServices;
 using FrontierDispatch.Core;
 
 if (args.Length > 0 && args[0] == "--baseline")
@@ -13,11 +15,42 @@ if (args.Length > 0 && args[0] == "--baseline")
 WorldData world = SampleWorldFactory.CreateSmall();
 var queries = new WorldQueries(world);
 
+
 Console.WriteLine("Frontier Dispatch - assignment starter");
 Console.WriteLine($"Small demo locations: {world.LocationDictionary.Count}");
 Console.WriteLine($"Find 734: {queries.FindLocationById(734)?.Name ?? "missing"}");
 Console.WriteLine();
 Console.WriteLine("Run with --baseline to record the supplied baseline workload.");
+var finder = new DijkstraRouteFinder(WorldDatasetFactory.CreateMedium());
+
+    int ID1;
+    int ID2;
+    if(int.TryParse(Console.ReadLine(),out ID1)&& int.TryParse(Console.ReadLine(), out ID2))
+    {
+        Console.WriteLine("Finding path between " + ID1 + " and " + ID2);
+        var result = finder.FindRoute(ID1, ID2);
+        if (result.Found)
+        {
+            foreach (var r in result.LocationIds)
+            {
+                Console.WriteLine(r);
+            }
+            Console.WriteLine("cost: " + result.TotalCost);
+        }
+    else
+    {
+        Console.WriteLine("Cant find path");
+    }
+       
+    }
+    else
+    {
+        Console.WriteLine("Enter a number");
+    }
+   
+
+
+
 
 static void RunBaseline()
 {
@@ -31,10 +64,12 @@ static void RunBaseline()
 
     const int iterations = 5000;
 
-    var sw = Stopwatch.StartNew();
+   
 
     WorldData world = WorldDatasetFactory.CreateMedium();
+    var finder = new DijkstraRouteFinder(world);
     var queries = new WorldQueries(world);
+    var sw = Stopwatch.StartNew();
     for (int i = 0; i < iterations; ++i)
     {
        
@@ -46,6 +81,8 @@ static void RunBaseline()
         Location? location = queries.FindLocationById(id);
         checksum += location?.Id ?? 0;
         checksum += queries.FindOutgoingConnections(id).Count;
+
+
     }
 
     sw.Stop();

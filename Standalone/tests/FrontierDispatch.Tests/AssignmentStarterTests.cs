@@ -53,7 +53,7 @@ namespace FrontierDispatch.Tests
             Assert.That(queue.Dequeue(), Is.EqualTo("expensive"));
         }
 
-        [Test, Ignore("Phase 4: enable when implementing Dijkstra route finding.")]
+        [Test]
         public void Dijkstra_StartEqualsGoal_ReturnsZeroCostRoute()
         {
             var finder = new DijkstraRouteFinder(WorldDatasetFactory.CreateSmall());
@@ -62,14 +62,48 @@ namespace FrontierDispatch.Tests
             Assert.That(result.TotalCost, Is.EqualTo(0));
             Assert.That(result.LocationIds, Is.EqualTo(new[] { 0 }));
         }
+        [Test]
+        public void Dijkstra_StopsIfCantReachGoal()
+        {
+            var finder = new DijkstraRouteFinder(SampleWorldFactory.CreateSmall());
+            RouteResult result = finder.FindRoute(101, 902);
+            Assert.That(result.Found, Is.False);
+            Assert.That(result.TotalCost, Is.EqualTo(0));
+           
+        }
+        [Test]
+        public void Dijkstra_Finds()
+        {
+            var finder = new DijkstraRouteFinder(WorldDatasetFactory.CreateSmall());
+            RouteResult result = finder.FindRoute(0, 3);
+            Assert.That(result.Found, Is.True);
+           
+        }
 
-        [Test, Ignore("Phase 5: enable when implementing bounded reachability.")]
+        [Test]
         public void Reachability_ZeroBudget_IncludesStartAtZeroCost()
         {
             var query = new ReachabilityQuery(WorldDatasetFactory.CreateSmall());
             var result = query.FindReachable(0, 0);
             Assert.That(result.ContainsKey(0), Is.True);
             Assert.That(result[0], Is.EqualTo(0));
+        }
+        [Test]
+        public void Reachability_IncludesReachable()
+        {
+            var query = new ReachabilityQuery(SampleWorldFactory.CreateSmall());
+            var result = query.FindReachable(101, 5);
+            Assert.That(result.ContainsKey(101), Is.True);
+            Assert.That(result.ContainsKey(310), Is.False);
+            Assert.That(result.Count, Is.EqualTo(2));
+        }
+        [Test]
+        public void Reachability_FindsWhenMultipleWaysToReach()
+        {
+            var query = new ReachabilityQuery(SampleWorldFactory.CreateSmall());
+            var result = query.FindReachable(101, 14);
+            Assert.That(result.ContainsKey(734), Is.True);
+   
         }
     }
 }

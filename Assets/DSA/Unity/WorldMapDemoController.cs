@@ -12,11 +12,15 @@ namespace FrontierDispatch.Unity
         private WorldData? _world;
         private WorldQueries? _queries;
         private string _idText = "734";
+        private string _findId1Text = "101";
+        private string _findId2Text = "734";
         private string _status = "Baseline lookup uses a linear scan.";
 
         private void Start()
         {
             _world = SampleWorldFactory.CreateSmall();
+            
+            
             _queries = new WorldQueries(_world);
 
             for (int i = 0; i < _world.Locations.Count; ++i)
@@ -72,14 +76,52 @@ namespace FrontierDispatch.Unity
             _status = $"Found {location.Name}. Outgoing connections: {outgoing}. Baseline queries scan the stored collections.";
         }
 
+        private void FindReachable()
+        {
+            if (_queries == null || !int.TryParse(_findId1Text, out int id1)) return;
+            if (_queries == null || !int.TryParse(_findId2Text, out int id2)) return;
+            ResetColors();
+            var reachQueries = new ReachabilityQuery(_world);
+            var result = reachQueries.FindReachable(id1,id2);
+            foreach (var id in result)
+            {
+                _views[id.Key].GetComponent<Renderer>().material.color = new Color(0.2f, 0.85f, 0.35f);
+            }
+        }
+        private void FindPath()
+        {
+            if (_queries == null || !int.TryParse(_findId1Text, out int id1)) return;
+            if (_queries == null || !int.TryParse(_findId2Text, out int id2)) return;
+            ResetColors();
+            var finder = new DijkstraRouteFinder(_world);
+            var result = finder.FindRoute(id1, id2);
+            if (result.Found)
+            {
+                foreach(var id in result.LocationIds)
+                {
+                    _views[id].GetComponent<Renderer>().material.color= new Color(0.2f, 0.85f, 0.35f);
+                }
+                _views[id1].GetComponent<Renderer>().material.color = Color.darkGreen;
+                _views[id2].GetComponent<Renderer>().material.color = Color.red;
+            }
+        }
+
         private void OnGUI()
         {
-            GUILayout.BeginArea(new Rect(20f, 20f, 500f, 245f), GUI.skin.box);
+         
+            GUILayout.BeginArea(new Rect(20f, 20f, 500f, 345f), GUI.skin.box);
+
             GUILayout.Label("FRONTIER DISPATCH - assignment world-map baseline");
             GUILayout.Label("This scene visualizes the same pure C# WorldData/WorldQueries compiled by the standalone .NET solution.");
             GUILayout.Label("Location ID:");
             _idText = GUILayout.TextField(_idText);
             if (GUILayout.Button("Find location + outgoing connections")) Find();
+            GUILayout.Space(10f);
+            _findId1Text = GUILayout.TextField(_findId1Text);
+            _findId2Text = GUILayout.TextField(_findId2Text);
+
+            if (GUILayout.Button("Find Path")) FindPath();
+            if (GUILayout.Button("Find Reachable")) FindReachable();
             GUILayout.Space(10f);
             GUILayout.Label(_status);
             GUILayout.Label("Students are assessed on the headless C# system. Unity visualization is optional.");

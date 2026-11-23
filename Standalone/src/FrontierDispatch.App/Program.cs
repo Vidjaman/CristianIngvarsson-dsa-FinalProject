@@ -36,6 +36,7 @@ var finder = new DijkstraRouteFinder(WorldDatasetFactory.CreateMedium());
                 Console.WriteLine(r);
             }
             Console.WriteLine("cost: " + result.TotalCost);
+        Console.WriteLine("Expanded nodes: " + result.ExpandedCount);
         }
     else
     {
@@ -70,10 +71,11 @@ static void RunBaseline()
     var finder = new DijkstraRouteFinder(world);
     var queries = new WorldQueries(world);
     var sw = Stopwatch.StartNew();
+
     for (int i = 0; i < iterations; ++i)
     {
        
-        
+       
         // Deterministically visit many different location IDs rather than
         // repeatedly querying the same location.
         int id = (i * 997) % world.Locations.Count;
@@ -84,8 +86,9 @@ static void RunBaseline()
 
 
     }
-
+    
     sw.Stop();
+    Console.WriteLine(GC.GetAllocatedBytesForCurrentThread());
 
     Console.WriteLine("Baseline world-query workload");
     Console.WriteLine($"Locations: {world.Locations.Count}");

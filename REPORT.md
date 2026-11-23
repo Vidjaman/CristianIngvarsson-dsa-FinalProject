@@ -43,25 +43,66 @@ The travel budget query works similarly in the way it looks through the graph th
 | Find location by ID | Dictionary Lookup | O(1) | There is now a dictionary with every id an location associated with it which makes finding locations faster |
 | Get outgoing connections | Dictionary Lookup | O(1) | I added a dictionary that contains the Id of a location and a list of every connection that goes from that location so when you look for every connection from an id you can just look at the dictionary entry |
 | Priority queue enqueue | Recursive sifting up | O(log n) | It adds an entry to the bottom of the heap and then switches its position with its parent if the parent has higher priority then repeats untill the parent is lower or equal to the enqueued entry |
-| Priority queue dequeue-min |Return heap[0] then recursivly sift down | O(log n)| |
-| Route finding | Dijikstras algorithm | | |
+| Priority queue dequeue-min |Return heap[0] then recursivly sift down | O(log n)| Removes the first entry and then puts the last entry at the top and then pushes it down until the invariant is restored |
+| Route finding | Dijikstras algorithm | O((E+V) log V) | |
 
 ## 5. Correctness and testing
 
 Important tests/edge cases and what they demonstrate.
 
+PriorityQueue_DequesInOrder - Ensures that the queue functions as a priority queue and makes sure that when you dequeue multiple times it goes in the priority order.
+
+Dijkstra_StopsIfCantReachGoal - Tests that the route finder returns false and an empty path if there is no path.
+
+One test makes sure that the invariant remains when you enqueue and it works properly with multiple enqueues and dequeues.
+
+Reachability_FindsWhenMultipleWaysToReach tests if it finds a way to a place with 14 cost when there is another route to that place that costs 15
+
+
+
 ## 6. Performance investigation
 
 Record reproducible before/after measurements for loading/preparation, repeated runtime work, and relevant allocation behavior. Explain what changed and why.
 
+Original Baseline
+
+
+ ```
+ Locations: 2500
+ Connections: 9800 
+ Iterations: 5000
+ Elapsed 434 ms
+ Checksum: 6267100
+```
+Rerunning the baseline after changing finding locations and connections implementation
+
+
+ ```
+ Locations: 2500
+ Connections: 9800 
+ Iterations: 5000
+ Elapsed 0 ms
+ Checksum: 6267100
+```
+
+World preparation
+Original 1927ms
+End 3382ms
+
+this is slower but it doesnt because most of the time the world is only prepared once and this allows the repeated query workload to be much faster
+
+
 ## 7. Development reflection
 
 Describe one bug, wrong assumption, failed approach, or surprising result and how you investigated it.
+I was surprised when I ran the baseline after making a few changes and it took 0ms but i realized it was because most of the work was moved to constructing the world and that was not a part of the stopwatch
 
 ## 8. Tools and AI assistance
 
 Briefly describe relevant assistance, if any.
+I have not used any AI tools
 
 ## 9. VG extension
 
 Only if attempting VG: heuristic, traversal constraints, correctness, and Dijkstra/A* comparison.
+Not applicable

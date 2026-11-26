@@ -100,7 +100,7 @@ namespace FrontierDispatch.Core
             {
                 throw new InvalidOperationException();
             }
-            // TODO: remove the minimum item and restore the min-heap invariant.
+            
             T oldRoot = _heap[0].Item;
 
             _heap[0]= _heap[Count-1];
@@ -110,7 +110,7 @@ namespace FrontierDispatch.Core
             SiftDown(0);
 
             return oldRoot;
-            //throw new NotImplementedException();
+          
         }
         private void SiftDown(int index)
         {

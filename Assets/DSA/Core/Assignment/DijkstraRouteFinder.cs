@@ -36,8 +36,7 @@ namespace FrontierDispatch.Core
         /// </summary>
         public RouteResult FindRoute(int startLocationId, int goalLocationId)
         {
-            // TODO: implement Dijkstra using your prepared world representation
-            // and MinPriorityQueue<T>.
+         
 
             MinPriorityQueue<int> frontier = new MinPriorityQueue<int>();
             Dictionary<int, int> cameFrom=new Dictionary<int, int>();

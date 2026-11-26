@@ -1,6 +1,7 @@
 using System;
 using NUnit.Framework;
 using FrontierDispatch.Core;
+using System.Collections.Generic;
 
 namespace FrontierDispatch.Tests
 {
@@ -70,6 +71,15 @@ namespace FrontierDispatch.Tests
             Assert.That(result.Found, Is.False);
             Assert.That(result.TotalCost, Is.EqualTo(0));
            
+        }
+        [Test]
+        public void Dijkstra_ReconstructsRoute()
+        {
+            var finder = new DijkstraRouteFinder(SampleWorldFactory.CreateSmall());
+            RouteResult result = finder.FindRoute(101, 901);
+            Assert.That(result.LocationIds, Is.EqualTo(new List<int>() { 101,205,901} ));
+           
+
         }
         [Test]
         public void Dijkstra_Finds()

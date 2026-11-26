@@ -77,6 +77,7 @@ Original Baseline
 Rerunning the baseline after changing finding locations and connections implementation
 
 
+
  ```
  Locations: 2500
  Connections: 9800 
@@ -84,18 +85,21 @@ Rerunning the baseline after changing finding locations and connections implemen
  Elapsed 0 ms
  Checksum: 6267100
 ```
+It became much faster because instead of having to do linear searches to find location by id and find outgoing connections it instead used a dictionary lookup which is basically instant.
 
-World preparation
+World preparation (I replaced the baseline code with just repreparing the world)
 Original 1927ms
 End 3382ms
 
-this is slower but it doesnt because most of the time the world is only prepared once and this allows the repeated query workload to be much faster
+this is slower but it doesnt matter because most of the time the world is only prepared once and this allows the repeated query workload to be much faster
 
 
 ## 7. Development reflection
 
 Describe one bug, wrong assumption, failed approach, or surprising result and how you investigated it.
-I was surprised when I ran the baseline after making a few changes and it took 0ms but i realized it was because most of the work was moved to constructing the world and that was not a part of the stopwatch
+I was surprised when I ran the baseline after making a few changes and it took 0ms but i realized it was because most of the work was moved to constructing the world and that was not a part of the stopwatch.
+
+The route reconstruction was broken for a bit before i realized i needed to reverse the output so the list would be in the correct order.
 
 ## 8. Tools and AI assistance
 

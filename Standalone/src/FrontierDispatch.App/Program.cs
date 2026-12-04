@@ -6,6 +6,7 @@ using FrontierDispatch.Core;
 
 if (args.Length > 0 && args[0] == "--baseline")
 {
+    Console.WriteLine(GC.GetAllocatedBytesForCurrentThread());
     RunBaseline();
     return;
 }
@@ -55,9 +56,15 @@ var finder = new DijkstraRouteFinder(WorldDatasetFactory.CreateMedium());
 
 static void RunBaseline()
 {
+    long oldBytes = GC.GetAllocatedBytesForCurrentThread();
     // Build the dataset before timing the repeated runtime queries.
     // This baseline therefore measures query work, not world construction.
-  
+    var sw2 = Stopwatch.StartNew();
+    WorldData world = WorldDatasetFactory.CreateMedium();
+    var queries = new WorldQueries(world);
+    sw2.Stop();
+
+    Console.WriteLine($"Building Elapsed: {sw2.ElapsedMilliseconds} ms");
 
     // The checksum provides a stable sanity check that the workload still
     // produces equivalent results after implementation changes.
@@ -65,17 +72,12 @@ static void RunBaseline()
 
     const int iterations = 5000;
 
-   
-
-    WorldData world = WorldDatasetFactory.CreateMedium();
-    var finder = new DijkstraRouteFinder(world);
-    var queries = new WorldQueries(world);
     var sw = Stopwatch.StartNew();
 
+    
+    
     for (int i = 0; i < iterations; ++i)
     {
-       
-       
         // Deterministically visit many different location IDs rather than
         // repeatedly querying the same location.
         int id = (i * 997) % world.Locations.Count;
@@ -83,18 +85,20 @@ static void RunBaseline()
         Location? location = queries.FindLocationById(id);
         checksum += location?.Id ?? 0;
         checksum += queries.FindOutgoingConnections(id).Count;
-
-
     }
-    
+
     sw.Stop();
-    Console.WriteLine(GC.GetAllocatedBytesForCurrentThread());
+    long newBytes = GC.GetAllocatedBytesForCurrentThread();
+    
 
     Console.WriteLine("Baseline world-query workload");
     Console.WriteLine($"Locations: {world.Locations.Count}");
+    Console.WriteLine($"{oldBytes}, {newBytes}");
+    Console.WriteLine($"Bytes used: {newBytes-oldBytes}");
     Console.WriteLine($"Connections: {world.Connections.Count}");
     Console.WriteLine($"Iterations: {iterations}");
     Console.WriteLine($"Elapsed: {sw.ElapsedMilliseconds} ms");
     Console.WriteLine($"Checksum: {checksum}");
+  
     Console.WriteLine("Absolute time varies by machine. Keep this result for before/after comparison.");
 }

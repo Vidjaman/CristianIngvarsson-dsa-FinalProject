@@ -49,9 +49,12 @@ namespace FrontierDispatch.Core
             while (frontier.Count > 0)
             {
                 int current = frontier.Dequeue();
+                if(bestCost[current]>maxTravelCost)
+                    break;
                 foreach (Connection edge in queries.FindOutgoingConnections(current))
                 {
                     int candidate = bestCost[current] + edge.TravelCost;
+                    
                     
                     if (!bestCost.ContainsKey(edge.ToLocationId) || candidate < bestCost[edge.ToLocationId])
                     {

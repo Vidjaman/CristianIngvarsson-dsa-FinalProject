@@ -32,5 +32,13 @@ namespace FrontierDispatch.Tests
                 Assert.That(outgoing[i].FromLocationId, Is.EqualTo(734));
             }
         }
+        [Test]
+        public void FindOutgoingConnections_ReturnsEmptyListIfNoConnections()
+        {
+            var queries = new WorldQueries(SampleWorldFactory.CreateSmall());
+            var outgoing = queries.FindOutgoingConnections(902);
+
+            Assert.That(outgoing.Count, Is.EqualTo(0));
+        }
     }
 }

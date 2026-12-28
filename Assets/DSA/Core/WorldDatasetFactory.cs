@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Diagnostics;
 
 namespace FrontierDispatch.Core
 {
@@ -27,6 +28,7 @@ namespace FrontierDispatch.Core
         /// Creates a 200 x 200 grid world for larger scaling experiments.
         /// </summary>
         public static WorldData CreateLarge() => CreateGrid(200, 200);
+        
 
         /// <summary>
         /// Creates a rectangular grid of locations.

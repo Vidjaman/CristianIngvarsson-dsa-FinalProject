@@ -67,7 +67,7 @@ namespace FrontierDispatch.Tests
         public void Dijkstra_StopsIfCantReachGoal()
         {
             var finder = new DijkstraRouteFinder(SampleWorldFactory.CreateSmall());
-            RouteResult result = finder.FindRoute(101, 902);
+            RouteResult result = finder.FindRoute(101, 903);
             Assert.That(result.Found, Is.False);
             Assert.That(result.TotalCost, Is.EqualTo(0));
            

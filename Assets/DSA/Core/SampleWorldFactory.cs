@@ -12,7 +12,8 @@ namespace FrontierDispatch.Core
                 new Location(512, "Old Mine", new WorldPosition(4f, 2f), "Industry"),
                 new Location(734, "North Gate", new WorldPosition(3f, 5f), "Gate"),
                 new Location(901, "Farm", new WorldPosition(-3f, 5f), "Farm"),
-                 new Location(902, "EvilFarm", new WorldPosition(-55f, 5f), "EvilFarm")
+                 new Location(902, "EvilFarm", new WorldPosition(-55f, 5f), "EvilFarm"),
+                 new Location(903,"EvilerFarm",new WorldPosition(-1,-1),"EvilerFarn")
             };
 
             var connections = new[]
@@ -25,6 +26,7 @@ namespace FrontierDispatch.Core
                 new Connection(310, 734, 8), new Connection(734, 310, 8),
                 new Connection(512, 734, 3), new Connection(734, 512, 3),
                 new Connection(901, 734, 7), new Connection(734, 901, 7),
+                new Connection(901,902,1)
 
             };
 

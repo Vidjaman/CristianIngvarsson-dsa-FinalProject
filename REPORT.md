@@ -56,6 +56,8 @@ Reachability_FindsWhenMultipleWaysToReach - tests that the reachability query re
 
 Dijkstra_ReconstructsRoute - ensures that the route reconstruction is working
 
+FindOutgoingConnections_ReturnsEmptyListIfNoConnections - ensures that if a location has no connection it doesnt return null
+
 
 
 ## 6. Performance investigation

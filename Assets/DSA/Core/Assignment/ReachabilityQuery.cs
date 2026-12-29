@@ -43,7 +43,7 @@ namespace FrontierDispatch.Core
             var queries = new WorldQueries(_world);
             var frontier = new MinPriorityQueue<int>();
             var bestCost = new Dictionary<int, int>();
-            var cameFrom = new Dictionary<int, int>();
+           
             frontier.Enqueue(startLocationId,0);
             bestCost.Add(startLocationId, 0);
             while (frontier.Count > 0)
@@ -58,7 +58,7 @@ namespace FrontierDispatch.Core
                     
                     if (!bestCost.ContainsKey(edge.ToLocationId) || candidate < bestCost[edge.ToLocationId])
                     {
-                        cameFrom[edge.ToLocationId] = current;
+                        
                         bestCost[edge.ToLocationId] = candidate;
                         frontier.Enqueue(edge.ToLocationId, candidate);
                     }

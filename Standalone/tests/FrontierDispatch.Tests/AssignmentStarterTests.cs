@@ -115,5 +115,13 @@ namespace FrontierDispatch.Tests
             Assert.That(result.ContainsKey(734), Is.True);
    
         }
+        [Test]
+        public void Reachability_StopsWhenNoConnections()
+        {
+            var query = new ReachabilityQuery(SampleWorldFactory.CreateSmall());
+            var result = query.FindReachable(903, 14);
+            Assert.That(result.Count, Is.EqualTo(1));
+
+        }
     }
 }
